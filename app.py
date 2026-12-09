@@ -152,3 +152,38 @@ try:
 
 except FileNotFoundError:
     st.warning("sentiment_results.csv file not found.")
+
+
+# EDA ANALYSIS
+
+st.divider()
+st.header("📊 Exploratory Data Analysis")
+
+st.subheader("Price Statistics")
+
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric("Mean Price", f"£{df['Price'].mean():.2f}")
+col2.metric("Median Price", f"£{df['Price'].median():.2f}")
+col3.metric("Minimum Price", f"£{df['Price'].min():.2f}")
+col4.metric("Maximum Price", f"£{df['Price'].max():.2f}")
+
+st.subheader("Rating-wise Average Price")
+
+rating_price = df.groupby("Rating")["Price"].mean()
+
+fig, ax = plt.subplots()
+rating_price.plot(kind="bar", ax=ax)
+ax.set_xlabel("Rating")
+ax.set_ylabel("Average Price (£)")
+st.pyplot(fig)
+plt.close(fig)
+
+st.subheader("Dataset Information")
+
+st.write("Total Rows:", df.shape[0])
+st.write("Total Columns:", df.shape[1])
+st.write("Duplicate Rows:", df.duplicated().sum())
+st.write("Missing Values:", int(df.isnull().sum().sum()))
+
+st.success("EDA Analysis Completed!")
