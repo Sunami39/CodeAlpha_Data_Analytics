@@ -1,39 +1,45 @@
-# CodeAlpha Data Analytics Internship
+# CodeAlpha Data Analytics Internship Project
 
-This repository contains my Data Analytics Internship projects at CodeAlpha.
+**Author:** Swarit Tripathi
 
-## Projects
+## Project Overview
+This project is developed as part of the CodeAlpha Data Analytics Internship. It focuses on web scraping, data cleaning, exploratory data analysis, data visualization, and sentiment analysis using Python.
 
-### Task 1: Web Scraping
-- Extracted book data using Python, Requests and BeautifulSoup.
-- Stored collected data in CSV format.
-
-### Task 2: Exploratory Data Analysis (EDA)
-- Analyzed book prices and ratings.
-- Checked missing values and duplicate records.
-- Performed statistical analysis.
-
-### Task 3: Data Visualization
-- Created charts using Matplotlib and Seaborn.
-- Visualized book price and rating distributions.
-
-### Task 4: Sentiment Analysis
-- Used NLTK VADER for sentiment classification.
-- Classified sample reviews into Positive, Negative and Neutral.
-- Created sentiment visualizations.
+## Features
+- Web Scraping: Extracts book titles, prices, and ratings.
+- Data Analysis: Calculates average, minimum, and maximum book prices.
+- Data Visualization: Displays charts for price and rating distributions.
+- Sentiment Analysis: Classifies sample book reviews as Positive, Negative, or Neutral.
+- Exploratory Data Analysis (EDA): Shows statistical summaries, duplicate records, and missing values.
+- Interactive Dashboard: Built using Streamlit.
 
 ## Technologies Used
 - Python
 - Pandas
-- NumPy
 - Matplotlib
-- Seaborn
 - BeautifulSoup
 - Requests
+- Streamlit
 - Jupyter Notebook
-- NLTK
 
-## Author
-**Swarit Tripathi**
+## Project Files
+- `web_scraper.py` – Web scraping script
+- `books_dataset.csv` – Scraped books dataset
+- `EDA_Analysis.ipynb` – Exploratory data analysis
+- `Data_Visualization.ipynb` – Data visualization
+- `Sentiment_Analysis.ipynb` – Sentiment analysis
+- `sentiment_results.csv` – Sample sentiment results
+- `app.py` – Interactive Streamlit dashboard
 
-Data Analytics Intern – CodeAlpha
+## Live Dashboard
+[Open ST Data Analytics Dashboard](https://codealpha-data-analytics.streamlit.app/)
+
+## How to Run Locally
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Conclusion
+This project demonstrates practical data analytics skills, including collecting, processing, analyzing, and visualizing data through an interactive dashboard.
+
