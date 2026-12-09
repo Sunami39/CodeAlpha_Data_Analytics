@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 st.set_page_config(
-    page_title="ST Data Analytics Dashboard",
+    page_title="CodeAlpha Data Analytics Dashboard",
     page_icon="📊",
     layout="wide"
 )
@@ -22,7 +22,7 @@ df["Price"] = pd.to_numeric(df["Price"], errors="coerce")
 df = df.dropna(subset=["Price", "Rating"])
 
 # Header
-st.title("📊 ST Data Analytics Dashboard")
+st.title("📊 CodeAlpha Data Analytics Dashboard")
 st.caption("CodeAlpha Internship | Books Data Analysis")
 
 st.divider()
