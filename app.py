@@ -108,3 +108,47 @@ st.download_button(
 )
 
 st.success("Dashboard loaded successfully!")
+
+# SENTIMENT ANALYSIS
+
+st.divider()
+st.header("😊 Sentiment Analysis")
+
+try:
+    sentiment_df = pd.read_csv("sentiment_results.csv")
+
+    st.subheader("Sentiment Overview")
+
+    sentiment_counts = sentiment_df["Sentiment"].value_counts()
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Positive Reviews",
+        int(sentiment_counts.get("Positive", 0))
+    )
+
+    col2.metric(
+        "Negative Reviews",
+        int(sentiment_counts.get("Negative", 0))
+    )
+
+    col3.metric(
+        "Neutral Reviews",
+        int(sentiment_counts.get("Neutral", 0))
+    )
+
+    st.subheader("Sentiment Distribution")
+
+    fig, ax = plt.subplots()
+    sentiment_counts.plot(kind="bar", ax=ax)
+    ax.set_xlabel("Sentiment")
+    ax.set_ylabel("Number of Reviews")
+    st.pyplot(fig)
+    plt.close(fig)
+
+    st.subheader("Review Details")
+    st.dataframe(sentiment_df, use_container_width=True)
+
+except FileNotFoundError:
+    st.warning("sentiment_results.csv file not found.")
